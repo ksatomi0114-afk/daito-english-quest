@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172554">
+<title>DAITO ENGLISH QUEST</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--sky:#dbeafe;--gold:#fbbf24;--ink:#172033;--muted:#64748b;--paper:#f8fafc;--green:#16a34a;--red:#dc2626}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#dbeafe,#f5f3ff 48%,#fef3c7);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--ink);padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(120deg,#172554,#1d4ed8);color:white;padding:18px 16px 16px;border-radius:0 0 24px 24px;box-shadow:0 8px 22px #1e3a8a33}
+.brand{font-weight:1000;letter-spacing:.6px;font-size:clamp(20px,5vw,28px)}.sub{font-size:12px;opacity:.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:14px}.stat{background:#ffffff1c;border:1px solid #ffffff33;border-radius:12px;padding:8px 4px;text-align:center}.stat b{display:block;font-size:18px}.stat small{font-size:10px;opacity:.85}
+main{max-width:760px;margin:auto;padding:14px}.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:15px;margin:0 0 13px;box-shadow:0 5px 16px #0f172a0b}.card h2,.card h3{margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{justify-content:space-between}.btn{border:0;border-radius:13px;padding:12px 15px;min-height:46px;font-weight:800;background:var(--blue);color:white;cursor:pointer;font-size:15px}.btn:active{transform:scale(.98)}.btn.alt{background:#e2e8f0;color:#1e293b}.btn.gold{background:#f59e0b;color:#422006}.btn.red{background:#fee2e2;color:#991b1b}.btn.green{background:#dcfce7;color:#166534}.btn:disabled{opacity:.45}.tabs{position:fixed;z-index:10;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border-top:1px solid #cbd5e1;padding:7px 4px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #0f172a12}.tab{border:0;background:transparent;color:#64748b;font-size:11px;font-weight:800;padding:7px 2px;min-height:52px}.tab span{display:block;font-size:21px;margin-bottom:2px}.tab.active{color:#1d4ed8}
+.monsterbox{background:linear-gradient(180deg,#dbeafe,#eff6ff);border-radius:18px;padding:12px;text-align:center;overflow:hidden}.monsterbox svg{width:min(230px,65vw);height:180px;overflow:visible}.monster{transform-origin:50% 75%;animation:float 2.2s ease-in-out infinite}.monster.attack{animation:charge .38s ease-in-out}.monster.hit{animation:shake .35s ease-in-out}@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}@keyframes charge{0%{transform:translateX(0) scale(1)}55%{transform:translateX(38px) scale(1.08)}100%{transform:translateX(0) scale(1)}}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}.damage{font-size:22px;font-weight:1000;color:#dc2626;animation:pop .7s ease-out}@keyframes pop{0%{opacity:0;transform:translateY(10px) scale(.7)}30%{opacity:1;transform:translateY(-12px) scale(1.2)}100%{opacity:0;transform:translateY(-25px)}}
+.hp{height:11px;background:#e2e8f0;border-radius:20px;overflow:hidden}.hp i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#84cc16);width:100%}.progress{height:9px;background:#e2e8f0;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:#3b82f6}
+.question{font-size:clamp(24px,7vw,36px);font-weight:1000;text-align:center;padding:22px 8px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{min-height:58px;border:2px solid #bfdbfe;background:#eff6ff;border-radius:14px;font-size:17px;font-weight:800;color:#1e3a8a;padding:10px}.choice:active{background:#bfdbfe}.feedback{min-height:30px;text-align:center;font-weight:900;margin:10px}
+input,select{font:inherit;border:1px solid #cbd5e1;border-radius:11px;padding:11px;max-width:100%;background:white}label{font-size:13px;font-weight:700}.shopitem{display:flex;align-items:center;gap:10px;border-bottom:1px solid #e2e8f0;padding:12px 0}.shopitem:last-child{border:0}.emoji{font-size:30px;width:42px;text-align:center}.shopitem .grow{flex:1;min-width:0}.shopitem p{margin:3px 0;font-size:12px;color:var(--muted)}
+canvas{width:100%;height:210px;border:1px solid #94a3b8;border-radius:12px;background:repeating-linear-gradient(to bottom,#fff 0,#fff 47px,#bfdbfe 48px,#fff 49px);touch-action:none}.small{font-size:12px}.pill{display:inline-block;padding:4px 9px;border-radius:20px;background:#e0e7ff;color:#3730a3;font-size:11px;font-weight:800}.notice{background:#fffbeb;border:1px solid #fde68a;padding:10px;border-radius:12px;font-size:13px}.log{font-size:13px;padding:7px 0;border-bottom:1px solid #f1f5f9}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">⚔️ DAITO ENGLISH QUEST</div><div class="sub">まいにち鍛錬して、英語の力で世界を守ろう！</div>
+ <div class="stats">
+  <div class="stat"><b id="level">1</b><small>LEVEL</small></div><div class="stat"><b id="xp">0</b><small>XP</small></div><div class="stat"><b id="coins">0</b><small>COIN</small></div><div class="stat"><b id="streak">0</b><small>連続鍛錬</small></div>
+ </div>
+</header>
+<main>
+<section id="battle" class="panel active">
+ <div class="card">
+  <div class="row between"><h2>🏰 冒険バトル</h2><span class="pill" id="areaName">はじまりの草原</span></div>
+  <div class="monsterbox">
+   <div class="muted" id="monsterName">スライム</div>
+   <svg viewBox="0 0 220 180" role="img" aria-label="モンスター">
+    <g id="monsterArt" class="monster">
+     <ellipse cx="110" cy="151" rx="65" ry="10" fill="#64748b" opacity=".18"/>
+     <path d="M48 125 Q48 55 110 48 Q172 55 172 125 Q170 151 110 151 Q50 151 48 125Z" fill="#38bdf8" stroke="#075985" stroke-width="5"/>
+     <ellipse cx="88" cy="103" rx="8" ry="12" fill="#082f49"/><ellipse cx="132" cy="103" rx="8" ry="12" fill="#082f49"/>
+     <path d="M92 126 Q110 140 128 126" fill="none" stroke="#082f49" stroke-width="5" stroke-linecap="round"/>
+     <circle cx="70" cy="115" r="8" fill="#fb7185" opacity=".7"/><circle cx="150" cy="115" r="8" fill="#fb7185" opacity=".7"/>
+    </g>
+   </svg>
+   <div id="damageText" style="height:25px"></div>
+   <div class="row between small"><b>モンスター HP</b><b id="monsterHpText">30 / 30</b></div><div class="hp"><i id="monsterHpBar"></i></div>
+  </div>
+  <div class="row between" style="margin-top:12px"><b>🧑‍🚀 DAITO</b><b id="heroHpText">HP 100 / 100</b></div><div class="hp"><i id="heroHpBar"></i></div>
+  <p class="muted" id="battleHint">英語クエストに挑戦してモンスターにダメージを与えよう！</p>
+  <button class="btn" style="width:100%" onclick="startBattle()">⚔️ 英語バトル開始（10問）</button>
+ </div>
+ <div class="card"><h3>🎯 今日の鍛錬</h3><div class="row between"><span id="todayCount">0 / 20 問</span><b id="todayReward">あと20問でボーナス！</b></div><div class="progress"><i id="todayBar" style="width:0%"></i></div><p class="muted">毎日20問を目標にしよう。10問テストを2回クリアすると達成！</p></div>
+</section>
+<section id="study" class="panel">
+ <div class="card"><h2>📚 単語テスト</h2><p class="muted">英語→日本語／日本語→英語をまぜて10問。まちがえた言葉は苦手リストに自動登録！</p>
+  <div class="row"><button class="btn" onclick="startTest('mix')">ミックス10問</button><button class="btn alt" onclick="startTest('en')">英→和</button><button class="btn alt" onclick="startTest('ja')">和→英</button></div>
+  <div id="quizArea" style="display:none;margin-top:14px"><div class="row between"><span class="pill" id="qProgress">1 / 10</span><span id="qType" class="muted"></span></div><div class="question" id="question"></div><div class="choices" id="choices"></div><div class="feedback" id="feedback"></div><button class="btn alt" id="nextBtn" style="width:100%;display:none" onclick="nextQuestion()">次の問題へ</button></div>
+  <div id="quizResult" class="notice" style="display:none"></div>
+ </div>
+ <div class="card"><h3>✍️ 4線ガイド・手書き練習</h3><p class="muted">お手本を見ながら、指やペンでなぞってみよう。</p>
+  <div class="row between"><label>お手本 <select id="writeWord" onchange="drawGuide()"><option>apple</option><option>book</option><option>cat</option><option>dog</option><option>friend</option><option>happy</option><option>school</option><option>water</option></select></label><button class="btn alt" onclick="clearCanvas()">消す</button></div>
+  <canvas id="writeCanvas" width="900" height="420"></canvas><p class="muted">薄い文字がお手本です。4本の線を目安に書こう。</p>
+ </div>
+ <div class="card"><h3>🔊 発音を聞く</h3><div class="row"><input id="speakText" value="Good morning!" aria-label="読み上げる英語"><button class="btn" onclick="speak()">読み上げ</button></div><p class="muted">端末・ブラウザの英語音声を使います。</p></div>
+</section>
+<section id="town" class="panel">
+ <div class="card"><h2>🏡 まちづくり・ショップ</h2><p class="muted">テストで集めたコインを使って、冒険の拠点を強くしよう！</p>
+  <div class="shopitem"><div class="emoji">🏠</div><div class="grow"><b>マイホーム Lv.<span id="houseLv">0</span></b><p>耐久度と放置収入がアップ</p><div class="small">耐久 <span id="houseHp">0/0</span> ・収入 <span id="income">0</span> coin/日</div></div><button class="btn gold" onclick="buy('house')">建築/強化<br>100 coin</button></div>
+  <div class="shopitem"><div class="emoji">🌱</div><div class="grow"><b>土地開発 Lv.<span id="landLv">0</span></b><p>獲得XPにボーナス</p><div class="small">XPボーナス +<span id="xpBonus">0</span>%</div></div><button class="btn gold" onclick="buy('land')">開発<br>80 coin</button></div>
+  <div class="shopitem"><div class="emoji">🐾</div><div class="grow"><b>なかまペット</b><p id="petStatus">まだ仲間はいないよ</p><div class="small">攻撃力・最大HPを強化</div></div><button class="btn gold" onclick="buy('pet')">仲間にする<br>150 coin</button></div>
+  <div class="shopitem"><div class="emoji">🛡️</div><div class="grow"><b>まもりの盾 Lv.<span id="shieldLv">0</span></b><p>襲撃ダメージを軽減</p></div><button class="btn gold" onclick="buy('shield')">購入<br>70 coin</button></div>
+  <div class="shopitem"><div class="emoji">🔧</div><div class="grow"><b>家を修理する</b><p>耐久度を回復</p></div><button class="btn green" onclick="repair()">修理 30 coin</button></div>
+  <div class="shopitem"><div class="emoji">💚</div><div class="grow"><b>ペットを回復</b><p>気絶したペットも復活</p></div><button class="btn green" onclick="healPet()">回復 25 coin</button></div>
+ </div>
+</section>
+<section id="record" class="panel">
+ <div class="card"><h2>📖 記録・設定</h2><div class="notice">🌼 優しいモードが初期設定です。失敗してもやり直せるよ！</div>
+  <p><b>襲撃モード</b></p><label class="row"><input type="checkbox" id="hardMode" onchange="toggleHard()"> 本気モード（家・ペットへのダメージが大きくなる）</label>
+  <p class="muted">優しいモード：家の耐久度が少し減り、ペットは気絶するだけ。コインで修理・回復できます。本気モード：襲撃が強くなり、家の損傷が大きくなります。</p>
+  <hr style="border:0;border-top:1px solid #e2e8f0">
+  <div class="row between"><b>苦手ワード</b><span class="pill" id="weakCount">0語</span></div><div id="weakList" class="muted">まだありません。テストに挑戦しよう！</div>
+  <hr style="border:0;border-top:1px solid #e2e8f0">
+  <p><b>セーブデータ</b></p><div class="row"><button class="btn alt" onclick="exportSave()">書き出す</button><label class="btn alt">読み込む<input type="file" accept="application/json" onchange="importSave(event)" hidden></label><button class="btn red" onclick="resetGame()">最初から</button></div>
+  <p class="muted">データはこの端末のブラウザ内に保存されます。Safariの履歴・Webサイトデータ削除で消えることがあるので、定期的に書き出してください。</p>
+ </div>
+ <div class="card"><h3>📜 冒険ログ</h3><div id="logs"></div></div>
+</section>
+<section id="help" class="panel">
+ <div class="card"><h2>❔ あそびかた</h2><p>① 毎日20問を目標に英語を鍛錬！</p><p>② 10問テストをクリアするとコインとXPをゲット。</p><p>③ バトルでは単語・動詞・例文がまんべんなく出題され、正解で攻撃！</p><p>④ コインで家・土地・ペット・盾を育てよう。</p><p>⑤ しばらく遊ばないとモンスターが襲撃。優しいモードなら修理・回復できるよ。</p><p class="notice">このアプリは端末内で動く学習ゲームです。課金・広告・オンライン通信はありません。</p></div>
+</section>
+</main>
+<nav class="tabs">
+ <button class="tab active" data-tab="battle" onclick="showTab('battle',this)"><span>⚔️</span>バトル</button>
+ <button class="tab" data-tab="study" onclick="showTab('study',this)"><span>📚</span>鍛錬</button>
+ <button class="tab" data-tab="town" onclick="showTab('town',this)"><span>🏡</span>まち</button>
+ <button class="tab" data-tab="record" onclick="showTab('record',this)"><span>📖</span>記録</button>
+ <button class="tab" data-tab="help" onclick="showTab('help',this)"><span>❔</span>説明</button>
+</nav>
+<script>
+const WORDS=[
+['apple','りんご','単語'],['book','本','単語'],['cat','ねこ','単語'],['dog','いぬ','単語'],['friend','友だち','単語'],['school','学校','単語'],['water','水','単語'],['happy','うれしい','形容詞'],['small','小さい','形容詞'],['beautiful','美しい','形容詞'],['family','家族','単語'],['music','音楽','単語'],['teacher','先生','単語'],['morning','朝','単語'],['today','今日','単語'],['see','みる','動詞'],['eat','食べる','動詞'],['run','走る','動詞'],['go','行く','動詞'],['read','読む','動詞'],['write','書く','動詞'],['like','好き','動詞'],['play','遊ぶ','動詞'],['have','持っている','動詞'],['make','作る','動詞'],['I am happy.','私はうれしいです。','例文'],['I like apples.','私はりんごが好きです。','例文'],['This is my book.','これは私の本です。','例文'],['I can swim.','私は泳げます。','例文'],['Good morning!','おはよう！','例文'],['How are you?','元気ですか？','例文'],['Thank you.','ありがとう。','例文'],['I go to school.','私は学校へ行きます。','例文'],['What is this?','これは何ですか？','例文'],['I have a dog.','私は犬を飼っています。','例文']
+];
+const defaultState=()=>({level:1,xp:0,coins:0,streak:0,lastDay:'',lastSeen:Date.now(),today:0,todayDate:new Date().toDateString(),house:0,houseHp:0,land:0,pet:false,petAwake:true,shield:0,weak:{},monsterHp:30,monsterMax:30,area:0,logs:[],hard:false,battleWins:0});
+let S=load();
+function load(){try{return {...defaultState(),...JSON.parse(localStorage.getItem('daitoQuest')||'{}')}}catch(e){return defaultState()}}
+function save(){S.lastSeen=Date.now();localStorage.setItem('daitoQuest',JSON.stringify(S));render()}
+function log(t){S.logs.unshift(new Date().toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+' '+t);S.logs=S.logs.slice(0,25)}
+function render(){
+ document.getElementById('level').textContent=S.level;document.getElementById('xp').textContent=S.xp;document.getElementById('coins').textContent=S.coins;document.getElementById('streak').textContent=S.streak;
+ document.getElementById('houseLv').textContent=S.house;document.getElementById('houseHp').textContent=S.houseHp+'/'+(S.house*100);document.getElementById('income').textContent=S.house*5;document.getElementById('landLv').textContent=S.land;document.getElementById('xpBonus').textContent=S.land*5;document.getElementById('shieldLv').textContent=S.shield;
+ document.getElementById('petStatus').textContent=S.pet?(S.petAwake?'いっしょに冒険中！':'気絶中。回復してね'):'まだ仲間はいないよ';
+ document.getElementById('hardMode').checked=S.hard;document.getElementById('weakCount').textContent=Object.keys(S.weak).length+'語';
+ document.getElementById('weakList').innerHTML=Object.keys(S.weak).length?Object.entries(S.weak).sort((a,b)=>b[1]-a[1]).map(([w,n])=>`<div class="log">${esc(w)} <span class="muted">まちがい ${n}回</span></div>`).join(''):'まだありません。テストに挑戦しよう！';
+ document.getElementById('logs').innerHTML=S.logs.length?S.logs.map(x=>`<div class="log">${esc(x)}</div>`).join(''):'まだ冒険ログはありません。';
+ document.getElementById('todayCount').textContent=Math.min(S.today,20)+' / 20 問';document.getElementById('todayBar').style.width=Math.min(S.today/20*100,100)+'%';document.getElementById('todayReward').textContent=S.today>=20?'🎉 今日の鍛錬達成！':'あと'+(20-S.today)+'問でボーナス！';
+ document.getElementById('heroHpText').textContent='HP '+heroHp()+' / '+maxHeroHp();document.getElementById('heroHpBar').style.width=(heroHp()/maxHeroHp()*100)+'%';
+ document.getElementById('monsterHpText').textContent=S.monsterHp+' / '+S.monsterMax;document.getElementById('monsterHpBar').style.width=(S.monsterHp/S.monsterMax*100)+'%';
+ const names=['スライム','森のゴブリン','いかずちドラゴン','ナイトメア'];const colors=[['#38bdf8','#075985'],['#84cc16','#365314'],['#fb923c','#9a3412'],['#a78bfa','#4c1d95']];
+ document.getElementById('monsterName').textContent=names[Math.min(S.area,3)];document.getElementById('areaName').textContent=['はじまりの草原','まよいの森','雷鳴の山','闇の城'][Math.min(S.area,3)];
+ document.querySelector('#monsterArt path').setAttribute('fill',colors[Math.min(S.area,3)][0]);document.querySelector('#monsterArt path').setAttribute('stroke',colors[Math.min(S.area,3)][1]);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function heroHp(){return S.heroHp??maxHeroHp()}function maxHeroHp(){return 100+(S.pet?25:0)}
+function addXP(n){S.xp+=Math.round(n*(1+S.land*.05));while(S.xp>=S.level*100){S.xp-=S.level*100;S.level++;S.coins+=30;log('レベルアップ！ Lv.'+S.level+'（ボーナス30 coin）')} }
+function reward(correct,total){const c=10+correct*3;const x=20+correct*5;S.coins+=c;addXP(x);log(`テスト終了：${correct}/10正解。${c} coin・XP ${x}を獲得`)}
+let quiz=null;
+function pick(){return WORDS[Math.floor(Math.random()*WORDS.length)]}
+function makeQ(mode){let w=pick(),dir=mode==='mix'?(Math.random()<.5?'en':'ja'):mode;let prompt,answer;if(dir==='en'){prompt=w[0];answer=w[1]}else{prompt=w[1];answer=w[0]}
+ let opts=[answer];while(opts.length<4){let a=pick()[dir==='en'?1:0];if(!opts.includes(a))opts.push(a)}return {prompt,answer,opts:opts.sort(()=>Math.random()-.5),dir,word:w[0]}}
+function startTest(mode){quiz={mode,n:0,correct:0,current:null};document.getElementById('quizArea').style.display='block';document.getElementById('quizResult').style.display='none';nextQuestion(true)}
+function nextQuestion(first=false){if(!first&&quiz.n>=10){finishQuiz();return}quiz.current=makeQ(quiz.mode);quiz.n++;document.getElementById('qProgress').textContent=quiz.n+' / 10';document.getElementById('qType').textContent=quiz.current.dir==='en'?'英語を日本語に':'日本語を英語に';document.getElementById('question').textContent=quiz.current.prompt;document.getElementById('feedback').textContent='';document.getElementById('nextBtn').style.display='none';document.getElementById('choices').innerHTML=quiz.current.opts.map(o=>`<button class="choice" onclick="answerQ('${encodeURIComponent(o)}')">${esc(o)}</button>`).join('')}
+function answerQ(encoded){if(document.getElementById('nextBtn').style.display!=='none')return;let a=decodeURIComponent(encoded),q=quiz.current,ok=a===q.answer;document.querySelectorAll('.choice').forEach(b=>b.disabled=true);if(ok){quiz.correct++;document.getElementById('feedback').textContent='⭕ 正解！';document.getElementById('feedback').style.color='#16a34a'}else{S.weak[q.word]=(S.weak[q.word]||0)+1;document.getElementById('feedback').textContent='❌ 正解は「'+q.answer+'」';document.getElementById('feedback').style.color='#dc2626'}S.today++;if(S.today>=20&&S.today<21){S.coins+=50;addXP(30);log('今日の20問達成！ボーナス50 coin・XP 30')}document.getElementById('nextBtn').style.display='block';document.getElementById('nextBtn').textContent=quiz.n===10?'結果を見る':'次の問題へ';save()}
+function finishQuiz(){reward(quiz.correct,10);document.getElementById('quizResult').style.display='block';document.getElementById('quizResult').innerHTML=`🎉 10問終了！ <b>${quiz.correct}/10問正解</b><br>コインとXPを獲得したよ。苦手ワードは記録に保存！`;document.getElementById('nextBtn').style.display='none';document.getElementById('choices').innerHTML='';save()}
+function startBattle(){quiz={mode:'mix',n:0,correct:0,battle:true,current:null};document.getElementById('battleHint').textContent='問題に正解すると攻撃！10問で勝負が決まる！';showTab('study',document.querySelector('[data-tab="study"]'));nextQuestion(true);document.getElementById('quizArea').scrollIntoView({behavior:'smooth'})}
+const oldAnswer=answerQ;
+answerQ=function(encoded){if(!quiz)return;let q=quiz.current,a=decodeURIComponent(encoded),ok=a===q.answer;oldAnswer(encoded);if(quiz.battle){if(ok){let dmg=8+(S.pet&&S.petAwake?5:0)+S.level;S.monsterHp=Math.max(0,S.monsterHp-dmg);animateMonster('hit');document.getElementById('damageText').innerHTML='<span class="damage">-'+dmg+'</span>';if(S.monsterHp===0){S.coins+=40;addXP(25);S.battleWins++;S.area=Math.min(3,Math.floor(S.battleWins/2));S.monsterMax+=10;S.monsterHp=S.monsterMax;log('モンスター撃破！40 coin・XP 25獲得')} }else{monsterAttack()}save()}}
+function animateMonster(type){let m=document.getElementById('monsterArt');m.classList.remove('hit','attack');void m.offsetWidth;m.classList.add(type)}
+function monsterAttack(){animateMonster('attack');let dmg=S.hard?22:8;dmg=Math.max(2,dmg-S.shield*2);S.heroHp=Math.max(0,heroHp()-dmg);if(S.heroHp===0){S.heroHp=maxHeroHp();log('HPが0に！宿屋で休んで回復したよ')}document.getElementById('battleHint').textContent='モンスターの反撃！ '+dmg+'ダメージ'}
+function buy(type){let cost={house:100,land:80,pet:150,shield:70}[type];if(S.coins<cost){alert('コインが足りないよ！');return}if(type==='pet'&&S.pet){alert('ペットはもう仲間だよ！');return}S.coins-=cost;if(type==='house'){S.house++;S.houseHp+=100}else if(type==='land')S.land++;else if(type==='pet'){S.pet=true;S.petAwake=true}else S.shield++;log(({house:'家を建築・強化',land:'土地を開発',pet:'ペットが仲間になった',shield:'盾を強化'})[type]);save()}
+function repair(){if(!S.house){alert('先に家を建てよう！');return}if(S.coins<30){alert('コインが足りないよ');return}S.coins-=30;S.houseHp=S.house*100;log('家を修理した');save()}
+function healPet(){if(!S.pet){alert('先にペットを仲間にしよう！');return}if(S.coins<25){alert('コインが足りないよ');return}S.coins-=25;S.petAwake=true;log('ペットが元気になった！');save()}
+function toggleHard(){S.hard=document.getElementById('hardMode').checked;log(S.hard?'本気モードに変更':'優しいモードに変更');save()}
+function raid(hours){if(hours<12)return;let attacks=Math.min(5,Math.floor(hours/24)+1);for(let i=0;i<attacks;i++){if(S.house){let d=S.hard?35:12;S.houseHp=Math.max(0,S.houseHp-d);if(S.houseHp===0)log('襲撃で家がこわれた！ショップで建て直そう')}if(S.pet&&S.petAwake){S.petAwake=false;log('ペットが襲撃で気絶した。回復してあげよう')}log('留守中にモンスターが襲撃！')} }
+function showTab(id,btn){document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===id));if(id==='study')drawGuide()}
+function drawGuide(){let c=document.getElementById('writeCanvas'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.strokeStyle='#93c5fd';ctx.lineWidth=2;[90,160,230,300].forEach(y=>{ctx.beginPath();ctx.moveTo(25,y);ctx.lineTo(875,y);ctx.stroke()});ctx.fillStyle='#94a3b8';ctx.globalAlpha=.45;ctx.font='italic 115px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(document.getElementById('writeWord').value,450,195);ctx.globalAlpha=1}
+function clearCanvas(){drawGuide()}
+const cv=document.getElementById('writeCanvas'),cx=cv.getContext('2d');let drawing=false;
+function pos(e){let r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+cv.addEventListener('pointerdown',e=>{drawing=true;cv.setPointerCapture(e.pointerId);let p=pos(e);cx.beginPath();cx.moveTo(p.x,p.y)});cv.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);cx.strokeStyle='#1e3a8a';cx.lineWidth=7;cx.lineCap='round';cx.lineJoin='round';cx.lineTo(p.x,p.y);cx.stroke()});cv.addEventListener('pointerup',()=>drawing=false);cv.addEventListener('pointercancel',()=>drawing=false);
+function speak(){let t=document.getElementById('speakText').value;if(!('speechSynthesis'in window)){alert('このブラウザでは音声読み上げに対応していません');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}
+function exportSave(){let blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daito-english-quest-save.json';a.click();URL.revokeObjectURL(a.href)}
+function importSave(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{S={...defaultState(),...JSON.parse(r.result)};save();alert('セーブデータを読み込みました')}catch(x){alert('ファイルを読み込めませんでした')}};r.readAsText(f)}
+function resetGame(){if(confirm('セーブデータを消して最初から始めますか？')){S=defaultState();localStorage.removeItem('daitoQuest');log('新しい冒険を開始');save()}}
+function dailyCheck(){let now=new Date(),today=now.toDateString();if(S.todayDate!==today){S.today=0;S.todayDate=today}let elapsed=(Date.now()-S.lastSeen)/3600000;if(S.lastSeen&&elapsed>=12){raid(elapsed);log('留守中の襲撃が発生（'+Math.floor(elapsed)+'時間）')}let day=now.toDateString();if(S.lastDay!==day){if(S.lastDay){S.streak=0}S.lastDay=day}if(S.house&&S.houseHp>0){let income=Math.floor(Math.max(0,elapsed)/24)*S.house*5;if(income){S.coins+=income;log('家の収入 '+income+' coin')}}}
+dailyCheck();render();drawGuide();save();
+</script>
+</body></html>
